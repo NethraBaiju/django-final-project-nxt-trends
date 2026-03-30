@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+<div class="row">
+
+    <!-- LEFT: IMAGES -->
+    <div class="col-md-6">
+
+        {% if product.images.first %}
+            <img src="{{ product.images.first.image.url }}" class="main-image" id="mainImage">
+        {% elif product.image %}
+            <img src="{{ product.image.url }}" class="main-image" id="mainImage">
+        {% endif %}
+
+        <div class="thumbnail-row">
+            {% for img in product.images.all %}
+                <img src="{{ img.image.url }}" class="thumb" onclick="changeImage(this)">
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+     
+<div class="col-md-6 product-info">
+    <h2 class="product-title">{{ product.name }}</h2>
+    <p class="product-desc text-muted">{{ product.description }}</p>
+    <h3 class="product-price fw-bold text-danger">$ {{ product.price }}</h3>
+
+    <form method="POST" action="{% url 'add_to_cart' product.id %}" class="mt-4">
+        {% csrf_token %}
+
+{% if product.variants.exists %}
+    <div class="variant-section mb-4">
+        <p class="mb-2"><strong>Color:</strong></p>
+        <div class="d-flex flex-wrap gap-2">
+            {% for color in colors %}
+                {% if color %}
+                <label class="color-swatch">
+                    <input type="radio" name="variant_color" value="{{ color }}" required>
+                    <span class="swatch-label">{{ color }}</span>
+                </label>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="variant-section mb-4">
+        <p class="mb-2"><strong>Size:</strong></p>
+        <div class="d-flex flex-wrap gap-2">
+            {% for size in sizes %}
+                {% if size %}
+                <label class="size-pill">
+                    <input type="radio" name="variant_size" value="{{ size }}" required>
+                    <span class="size-label">{{ size }}</span>
+                </label>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+
+        <button type="submit" class="btn btn-dark btn-lg w-100 mt-3 rounded-0 shadow-sm">
+            <i class="fas fa-shopping-bag me-2"></i> ADD TO CART
+        </button>
+    </form>
+</div>
+
+
+<script>
+function changeImage(element){
+    document.getElementById("mainImage").src = element.src;
+}
+</script>
+
+{% endblock %}

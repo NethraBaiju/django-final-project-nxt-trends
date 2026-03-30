@@ -1,0 +1,46 @@
+{% extends 'dashboard/Adminbase.html' %}
+
+{% block content %}
+
+<h2>Edit Category</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="text"
+       name="name"
+       value="{{ category.name }}"
+       required>
+
+<br><br>
+
+<label>Select Parent:</label>
+
+<select name="parent">
+
+<option value="">Main Category</option>
+
+{% for cat in categories %}
+
+<option value="{{ cat.id }}"
+{% if category.parent and cat.id == category.parent.id %}
+selected
+{% endif %}
+>
+{{ cat.name }}
+</option>
+
+{% endfor %}
+
+</select>
+
+<br><br>
+
+<button type="submit">
+Update Category
+</button>
+
+</form>
+
+{% endblock %}

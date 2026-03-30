@@ -1,0 +1,80 @@
+{% extends 'dashboard/Adminbase.html' %}
+
+{% block content %}
+
+<h2>Orders</h2>
+
+<div class="table-responsive">
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Customer</th>
+<th>Status</th>
+<th>Total</th>
+<th>Date</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for order in orders %}
+
+<tr>
+
+<td>#{{ order.id }}</td>
+
+<td>{{ order.user.username }}</td>
+
+<td>
+
+<form method="POST"
+      action="{% url 'update_order_status' order.id %}">
+
+{% csrf_token %}
+
+<select name="status"
+        onchange="this.form.submit()">
+
+<option value="PENDING"
+{% if order.status == "PENDING" %}
+selected
+{% endif %}>
+Pending
+</option>
+
+<option value="SHIPPED"
+{% if order.status == "SHIPPED" %}
+selected
+{% endif %}>
+Shipped
+</option>
+
+<option value="DELIVERED"
+{% if order.status == "DELIVERED" %}
+selected
+{% endif %}>
+Delivered
+</option>
+
+</select>
+
+</form>
+
+</td>
+
+<td>AED {{ order.total_price }}</td>
+
+<td>{{ order.created_at|date:"d M Y" }}</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+</div>
+
+{% endblock %}

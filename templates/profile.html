@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<h2>User Profile</h2>
+
+<div class="card p-4 mt-3">
+
+<p>
+<strong>First Name:</strong>
+{{ user.first_name }}
+</p>
+
+<p>
+<strong>Last Name:</strong>
+{{ user.last_name }}
+</p>
+
+<p>
+<strong>Username:</strong>
+{{ user.username }}
+</p>
+
+<p>
+<strong>Email:</strong>
+{{ user.username }}
+</p>
+
+<br>
+
+<a href="{% url 'edit_profile' %}">
+    <button>Edit Profile</button>
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

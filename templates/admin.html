@@ -1,0 +1,126 @@
+{% extends 'dashboard/Adminbase.html' %}
+
+{% block content %}
+
+<h1 class="page-title">Dashboard</h1>
+
+<!-- KPI Cards -->
+<section class="cards">
+
+<div class="card">
+<h4>Total Sales</h4>
+<h2>${{ total_sales }}</h2>
+</div>
+
+<div class="card">
+<h4>Today's Sales</h4>
+<h2>${{ today_sales }}</h2>
+</div>
+
+<div class="card">
+<h4>Total Orders</h4>
+<h2>{{ total_orders }}</h2>
+</div>
+
+<div class="card">
+<h4>Pending Orders</h4>
+<h2>{{ pending_orders }}</h2>
+</div>
+
+<div class="card">
+<h4>Completed Orders</h4>
+<h2>{{ completed_orders }}</h2>
+</div>
+
+</section>
+
+<!-- Charts -->
+<section class="charts">
+
+<div class="chart-box">
+<h3>Total Sales</h3>
+<canvas id="salesChart"></canvas>
+</div>
+
+<div class="chart-box">
+<h3>Monthly Revenue</h3>
+<canvas id="monthlyChart"></canvas>
+</div>
+
+</section>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+console.log("Chart labels:", {{ chart_labels|safe }});
+console.log("Chart data:", {{ chart_data|safe }});
+console.log("Month labels:", {{ month_labels|safe }});
+console.log("Month data:", {{ month_data|safe }});
+
+
+// DAILY SALES CHART
+
+new Chart(
+document.getElementById('salesChart'),
+
+{
+type: 'line',
+
+data: {
+
+labels: {{ chart_labels|safe }},
+
+datasets: [{
+
+label: 'Sales',
+
+data: {{ chart_data|safe }},
+
+borderColor: '#4f46e5',
+
+tension: 0.4
+
+}]
+
+}
+
+}
+
+);
+
+
+// MONTHLY SALES CHART
+
+new Chart(
+document.getElementById('monthlyChart'),
+
+{
+type: 'bar',
+
+data: {
+
+labels: {{ month_labels|safe }},
+
+datasets: [{
+
+label: 'Monthly Revenue',
+
+data: {{ month_data|safe }},
+
+backgroundColor: '#22c55e'
+
+}]
+
+}
+
+}
+
+);
+
+});
+
+</script>
+
+{% endblock %}

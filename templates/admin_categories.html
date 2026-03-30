@@ -1,0 +1,79 @@
+{% extends 'dashboard/Adminbase.html' %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Categories</h1>
+
+    <a href="{% url 'add_category' %}" class="btn-primary">
+        + Add Category
+    </a>
+</div>
+
+<div class="table-container">
+
+<ul class="category-tree">
+
+{% for cat in categories %}
+
+<li>
+
+<strong>{{ cat.name }}</strong>
+
+<a href="{% url 'delete_category' cat.id %}" class="btn-delete">
+Delete
+</a>
+
+{% if cat.subcategories.all %}
+
+<ul>
+
+{% for sub in cat.subcategories.all %}
+
+<li>
+
+{{ sub.name }}
+
+<a href="{% url 'delete_category' sub.id %}" class="btn-delete">
+Delete
+</a>
+
+{% if sub.subcategories.all %}
+
+<ul>
+
+{% for subsub in sub.subcategories.all %}
+
+<li>
+
+{{ subsub.name }}
+
+<a href="{% url 'delete_category' subsub.id %}" class="btn-delete">
+Delete
+</a>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endblock %}
