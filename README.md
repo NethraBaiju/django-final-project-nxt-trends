@@ -93,4 +93,4 @@ Run migrations and start the server.
 
 Name: Nethra Baiju
 Email: nethra.b@gmail.com
-GitHub: your-github-profile
+GitHub:  https://github.com/NethraBaiju
